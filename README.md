@@ -1,23 +1,44 @@
-# End-to-End AI Deployment Capstone
+# End-to-End AI Project Deployment (churn-predictor v1.0.0)
 
-## Self-contained starter
-No training dataset is required. model.json contains explicitly hand-authored toy logistic coefficients plus preprocessing means/scales. This is not a trained or validated churn model. Replace it with your own previously trained model and its exact preprocessing to complete the capstone.
+FastAPI churn prediction service using tenure_months and monthly_charges_usd, pure-NumPy inference (JsonLinearChurnModel), an embedded HTML UI at /, input/size guardrails (422 and 413), and a non-root Docker image (python:3.11-slim).
 
-## Run only when you choose
-1. Create a virtual environment and install requirements.txt.
-2. Run `python baseline.py` for offline inference checks (no server).
-3. Start API yourself: `python -m uvicorn api:app --host 0.0.0.0 --port 8000`.
-4. In another terminal: `python -m streamlit run ui.py`. It sends requests to http://localhost:8000/predict by default; change API_URL if needed.
-5. Test valid/invalid payloads at /docs and check /health. Example curl: `curl -X POST http://localhost:8000/predict -H 'Content-Type: application/json' -d '{"tenure_months":12,"monthly_charges_usd":70}'`.
-6. Docker: `docker build -t student-api .` then `docker run --rm -p 8000:8000 student-api`. API only is in this image; Streamlit runs separately.
+## Repository Structure
 
-## Tasks and deliverables
-Swap in a trusted trained artifact with matching feature order/preprocessing; test /predict success, missing keys, extra keys, strings, infinities and boundary values using FastAPI TestClient. Add input-size limits, logging without sensitive payloads, model version metadata, health/readiness, error handling and an automated test command. Submit source, dependency manifest, Dockerfile, model provenance, demo and deployment instructions. A public URL is the original capstone requirement; obtaining a hosting account and deploying is a student action, not bundled in a ZIP.
+- api.py: FastAPI app serving GET /, GET /health, GET /ready, POST /predict, 422 validation errors, 413 payload size middleware, and request_id logs.
+- engine.py: JsonLinearChurnModel and InferenceEngine with schema, type, finiteness, and feature-bound checks.
+- model.json: Model metadata, feature list, min/max bounds, max_batch_size (100), and max_body_bytes (65536).
+- model/churn_model.json: Serialized scaler mean, scaler scale, weights, intercept, and classification threshold.
+- requirements-api.txt: Runtime dependencies (fastapi, pydantic, uvicorn, numpy).
+- Dockerfile and .dockerignore: Builds non-root appuser image on port 8000 without training files or tests.
+- tests/test_api.py: Pytest suite covering /health, /ready, valid /predict calls, 422 rejections, and 413 payload limits.
+- verify_api.ps1: PowerShell script verifying /health, /ready, valid /predict, 422 rejections, and 413 rejection against a live server.
+- training/: Offline training and export scripts (train_export.py, serialize_model.py, baseline.py, DATA_DICTIONARY.md, requirements.txt).
 
-## Limits
-This starter uses JSON to avoid untrusted pickle loading. If using joblib/pickle later, load only your own trusted artifacts. No secrets, cloud accounts or real customers are included. Cloud pricing/configuration is not supplied or guaranteed. Do not present toy scores as actual retention predictions.
+## Local Run and Tests
 
-## Setup and submission
-Extract the ZIP. Python 3.10+ is sufficient for `python baseline.py`, which produces predictions and evaluation metrics locally. Starter code is intentionally a baseline: complete the modeling and analysis tasks yourself. Optional packages: `python -m pip install -r requirements.txt`. Submit runnable code/notebook, prediction CSV, validation/test metrics and a short error analysis. No cloud account, paid API or instructor files are needed.
+python training/train_export.py
+python -m pytest -v
+python -m uvicorn api:app --host 0.0.0.0 --port 8000
 
-All records are synthetic educational examples. The compact data supports baseline exercises, not production validation, claimed ROI or large-model training. Original data/code/text are released under CC0 1.0; dependencies retain their own licenses.
+Open http://localhost:8000/ for the web UI or http://localhost:8000/docs for OpenAPI docs.
+
+## Docker Build, Run, and Docker Hub
+
+docker build -t churn-api:1.0.0 .
+docker run -d --name churn-api -p 8000:8000 churn-api:1.0.0
+docker logs churn-api
+
+Published image: kabeersable/churn-api:1.0.0 and kabeersable/churn-api:latest.
+
+## Endpoint Verification
+
+.\verify_api.ps1 -BaseUrl "http://localhost:8000"
+
+Example POST /predict payload:
+
+{"records":[{"tenure_months":6,"monthly_charges_usd":185.0}]}
+
+## Limitations
+
+- Current weights in model/churn_model.json are generated for demonstration and verification; replace with production-trained weights and calibrated thresholds before real customer use.
+- No secrets, credentials, or real customer records are included in this repository.
