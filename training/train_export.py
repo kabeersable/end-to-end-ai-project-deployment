@@ -128,7 +128,8 @@ def main() -> None:
 
     coef, intercept = train_logreg(X_train, y_train, lr=0.1, l2=1e-3, epochs=2500)
     test_probs = sigmoid(X_test @ coef + intercept)
-    metrics = evaluate(y_test, test_probs, threshold=0.5)
+    threshold = 0.5
+    metrics = evaluate(y_test, test_probs, threshold=threshold)
 
     payload = {
         "model_name": "churn-predictor",
@@ -138,7 +139,7 @@ def main() -> None:
         "scaler_scale": [round(float(v), 8) for v in scale],
         "coef": [round(float(v), 8) for v in coef],
         "intercept": round(float(intercept), 8),
-        "threshold": 0.5,
+        "threshold": threshold,
         "training_source": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
         "test_metrics": metrics,
     }
@@ -147,6 +148,7 @@ def main() -> None:
     OUT_MODEL_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     print("Exported:", OUT_MODEL_PATH)
+    print("Threshold:", threshold)
     print("Test metrics:", json.dumps(metrics, indent=2))
 
 
