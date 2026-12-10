@@ -1,21 +1,30 @@
 {
-  "model_type": "standard_scaler_logistic_regression",
+  "model_name": "churn-predictor",
+  "model_version": "1.0.0",
   "features": [
     "tenure_months",
     "monthly_charges_usd"
   ],
   "scaler_mean": [
-    60.906666666666666,
-    250.47925000000012
+    32.58430955,
+    64.6265087
   ],
   "scaler_scale": [
-    34.70801476444441,
-    145.19991386626526
+    24.59188522,
+    30.10342774
   ],
   "coef": [
-    -0.8682761576113924,
-    1.694344335617011
+    -1.31773677,
+    0.96177117
   ],
-  "intercept": 0.02590576390495988,
-  "threshold": 0.5
+  "intercept": -1.47263228,
+  "threshold": 0.5,
+  "training_source": "WA_Fn-UseC_-Telco-Customer-Churn.csv",
+  "test_metrics": {
+    "accuracy": 0.7743,
+    "precision": 0.6813,
+    "recall": 0.4181,
+    "f1": 0.5182,
+    "roc_auc": 0.8103
+  }
 }

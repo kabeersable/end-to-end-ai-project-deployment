@@ -1,26 +1,26 @@
-{
-  "model_name": "churn-predictor",
-  "model_version": "1.0.0",
-  "artifact_path": "model/churn_model.json",
-  "sha256": "94df560e9026a8e6927682966e6fe713271990ee542006e09bc398d117554d23",
-  "features": [
-    "tenure_months",
-    "monthly_charges_usd"
-  ],
-  "bounds": {
-    "tenure_months": {
-      "min": 0.0,
-      "max": 120.0
-    },
-    "monthly_charges_usd": {
-      "min": 0.0,
-      "max": 500.0
-    }
-  },
-  "metrics": {
-    "test_accuracy": 0.77,
-    "test_roc_auc": 0.8634
-  },
-  "max_batch_size": 100,
-  "max_body_bytes": 65536
+﻿{
+    "model_name":  "churn-predictor",
+    "model_version":  "1.0.0",
+    "artifact_path":  "model/churn_model.json",
+    "sha256":  "8dd36a467b895118d62789b6c91d14f9ee97488c03e5310e037e0f3d4bbbb299",
+    "features":  [
+                     "tenure_months",
+                     "monthly_charges_usd"
+                 ],
+    "bounds":  {
+                   "tenure_months":  {
+                                         "min":  0.0,
+                                         "max":  120.0
+                                     },
+                   "monthly_charges_usd":  {
+                                               "min":  0.0,
+                                               "max":  500.0
+                                           }
+               },
+    "metrics":  {
+                    "test_roc_auc":  0.8103,
+                    "test_accuracy":  0.7743
+                },
+    "max_batch_size":  100,
+    "max_body_bytes":  65536
 }
