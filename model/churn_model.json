@@ -1,0 +1,21 @@
+{
+  "model_type": "standard_scaler_logistic_regression",
+  "features": [
+    "tenure_months",
+    "monthly_charges_usd"
+  ],
+  "scaler_mean": [
+    60.906666666666666,
+    250.47925000000012
+  ],
+  "scaler_scale": [
+    34.70801476444441,
+    145.19991386626526
+  ],
+  "coef": [
+    -0.8682761576113924,
+    1.694344335617011
+  ],
+  "intercept": 0.02590576390495988,
+  "threshold": 0.5
+}
