@@ -1,4 +1,4 @@
-﻿{
+{
     "model_name":  "churn-predictor",
     "model_version":  "1.0.0",
     "artifact_path":  "model/churn_model.json",

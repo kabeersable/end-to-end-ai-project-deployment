@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 import math
@@ -55,7 +55,7 @@ class InferenceEngine:
         self.ready = False
         self.load_error = None
         try:
-            cfg = json.loads(self.config_path.read_text(encoding="utf-8"))
+            cfg = json.loads(self.config_path.read_text(encoding="utf-8-sig"))
             self.model_name = str(cfg.get("model_name", "retention-classifier"))
             self.model_version = str(cfg.get("model_version", "1.0.0"))
             self.features = list(cfg.get("features", ["tenure_months", "monthly_charges_usd"]))
@@ -76,7 +76,7 @@ class InferenceEngine:
             if not artifact_path.exists():
                 raise ModelNotReadyError(f"Artifact missing: {artifact_path}")
 
-            payload = json.loads(artifact_path.read_text(encoding="utf-8"))
+            payload = json.loads(artifact_path.read_text(encoding="utf-8-sig"))
             loaded: Any = JsonLinearChurnModel(payload)
 
             if not hasattr(loaded, "predict"):
